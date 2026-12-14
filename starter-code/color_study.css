@@ -1,0 +1,4 @@
+:root { --accent: #d4f36a; --surface: #171916; }
+.palette { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+.swatch { min-height:4rem; border-radius:1rem; background:var(--accent); }
+a:focus-visible,button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }

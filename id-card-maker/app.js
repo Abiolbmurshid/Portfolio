@@ -1,0 +1,64 @@
+const form = document.querySelector('#id-form');
+const fields = {
+  fullName: document.querySelector('#full-name'),
+  studentId: document.querySelector('#student-id'),
+  className: document.querySelector('#class-name'),
+  schoolYear: document.querySelector('#school-year'),
+  schoolName: document.querySelector('#school-name'),
+};
+
+const card = {
+  name: document.querySelector('#card-name'),
+  id: document.querySelector('#card-id'),
+  className: document.querySelector('#card-class'),
+  year: document.querySelector('#card-year'),
+  school: document.querySelector('#card-school'),
+  mark: document.querySelector('#school-mark'),
+};
+
+function initialsForSchool(name) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return (parts.length > 1 ? parts[0][0] + parts[1][0] : (parts[0] || 'S').slice(0, 2)).toUpperCase();
+}
+
+function updateCard() {
+  card.name.textContent = fields.fullName.value.trim() || 'Your Name';
+  card.id.textContent = fields.studentId.value.trim().toUpperCase() || 'STU-0000';
+  card.className.textContent = fields.className.value.trim() || '—';
+  card.year.textContent = fields.schoolYear.value.trim() || '—';
+  const school = fields.schoolName.value.trim();
+  card.school.textContent = school.toUpperCase() || 'YOUR SCHOOL';
+  card.mark.textContent = initialsForSchool(school || 'School');
+}
+
+Object.values(fields).forEach((input) => input.addEventListener('input', updateCard));
+
+const photoInput = document.querySelector('#photo');
+const photoPreview = document.querySelector('#card-photo');
+const photoFallback = document.querySelector('#photo-fallback');
+const uploadName = document.querySelector('.upload strong');
+let photoUrl = '';
+
+photoInput.addEventListener('change', () => {
+  const file = photoInput.files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    photoInput.value = '';
+    uploadName.textContent = 'Choose a photo';
+    return;
+  }
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = URL.createObjectURL(file);
+  photoPreview.src = photoUrl;
+  photoPreview.hidden = false;
+  photoFallback.hidden = true;
+  uploadName.textContent = file.name;
+});
+
+document.querySelector('#print-card').addEventListener('click', () => {
+  if (!form.reportValidity()) return;
+  updateCard();
+  window.print();
+});
+
+updateCard();

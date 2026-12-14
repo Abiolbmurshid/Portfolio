@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101827" />
+    <meta name="description" content="Create and print a simple student ID card in your browser." />
+    <title>Student ID Card Maker — Abiola Murshid</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">AM</span><span>ABIOLA MURSHID <small>WEB PROJECT</small></span></a><a class="back-link" href="../projects.html">← All projects</a></header>
+    <main class="layout">
+      <section class="intro"><span class="eyebrow">A SIMPLE BROWSER TOOL</span><h1>Make your<br /><span>student ID.</span></h1><p>Enter the details you want printed on the card, add a photo, and print it. Your information and photo stay in this browser; nothing is uploaded.</p><div class="local-note"><span>●</span> Works on this device · No account needed</div></section>
+      <section class="workspace" aria-label="Student ID card maker">
+        <form class="details-panel" id="id-form">
+          <div class="panel-heading"><div><span class="eyebrow">CARD DETAILS</span><h2>Personalize your ID</h2></div><span class="step">01 / 02</span></div>
+          <label for="full-name">Full name <span>Required</span></label><input id="full-name" name="fullName" type="text" maxlength="48" placeholder="e.g. Abiola Murshid" required autocomplete="name" />
+          <label for="student-id">Student ID <span>Required</span></label><input id="student-id" name="studentId" type="text" maxlength="20" placeholder="e.g. STU-2026-001" required />
+          <div class="field-row"><div><label for="class-name">Class / grade <span>Required</span></label><input id="class-name" name="className" type="text" maxlength="24" placeholder="e.g. Grade 10" required /></div><div><label for="school-year">School year</label><input id="school-year" name="schoolYear" type="text" maxlength="20" placeholder="e.g. 2026–2027" /></div></div>
+          <label for="school-name">School name <span>Required</span></label><input id="school-name" name="schoolName" type="text" maxlength="40" placeholder="e.g. Northstar Academy" required />
+          <label for="photo">Photo <span>Optional</span></label><label class="upload" for="photo"><span class="upload-icon">↑</span><span><strong>Choose a photo</strong><small>JPG, PNG or WEBP · stored only in this browser</small></span><input id="photo" name="photo" type="file" accept="image/png,image/jpeg,image/webp" /></label>
+          <button class="print-button" type="button" id="print-card">Print ID card <span>↗</span></button>
+          <p class="privacy-note">Only the details shown on the ID card are requested. This is a printable template, not an official school-issued ID.</p>
+        </form>
+        <section class="preview-panel" aria-label="Live ID card preview"><div class="preview-heading"><div><span class="eyebrow">LIVE PREVIEW</span><h2>Your card</h2></div><span class="preview-dot">UPDATING</span></div>
+          <div class="card-stage"><article class="id-card" id="id-card" aria-label="Student identity card preview">
+            <div class="card-top"><div class="school-logo" id="school-mark">S</div><div class="card-school"><strong id="card-school">YOUR SCHOOL</strong><span>STUDENT IDENTIFICATION</span></div><span class="card-symbol">✳</span></div>
+            <div class="card-body"><div class="photo-frame"><img id="card-photo" alt="Student portrait preview" hidden /><span id="photo-fallback">PHOTO</span></div><div class="card-info"><span class="card-kicker">STUDENT ID CARD</span><h3 id="card-name">Your Name</h3><div class="id-number"><small>STUDENT ID</small><strong id="card-id">STU-0000</strong></div><div class="card-bottom"><div><small>CLASS / GRADE</small><strong id="card-class">—</strong></div><div><small>SCHOOL YEAR</small><strong id="card-year">—</strong></div></div></div></div>
+            <div class="card-footer"><span>LEARN · GROW · ACHIEVE</span><span class="footer-lines">••••••</span></div>
+          </article></div>
+          <p class="preview-hint">Standard ID card size · 85.6 × 54 mm</p>
+        </section>
+      </section>
+    </main>
+    <footer class="page-footer"><span>Student ID Card Maker</span><a href="../projects.html">BACK TO PROJECTS ↑</a></footer>
+  </body>
+</html>

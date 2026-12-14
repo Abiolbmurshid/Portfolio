@@ -1,0 +1,14 @@
+ABIOLA MURSHID PORTFOLIO - START HERE
+
+1. Unzip this folder.
+2. Open the new portfolio folder.
+3. Double-click index.html to open the portfolio homepage.
+4. Choose Projects to view all seven project cards.
+5. Choose Certificates to view the five course certificates.
+
+The portfolio opens directly. You do not need npm, an install, or a server.
+
+The live school portal, Arsenal gallery, and BrightBank Mini open from the Projects page.
+
+Only the separate React source example uses npm; see react-student-list/README.md if you want to run it in VS Code.
+

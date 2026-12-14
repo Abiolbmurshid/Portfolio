@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A short interactive quiz to practise HTML basics." />
+    <meta name="theme-color" content="#0d1110" />
+    <title>Quick HTML Quiz — Abiola Murshid</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .quiz-page{max-width:760px;margin:0 auto}.quiz-intro{max-width:620px}.quiz-card{margin-top:25px}.quiz-card .sample-frame{padding:24px}.quiz-frame{max-width:none}.quiz-frame>p:first-child{font-size:18px;font-weight:700;color:#25302a}.quiz-answers button{font-size:13px}.quiz-answers button:focus-visible,.html-button:focus-visible{outline:3px solid #8a9f50;outline-offset:3px}.quiz-score{margin:12px 0 0;color:#68736a;font-size:11px}
+    </style>
+  </head>
+  <body>
+    <nav class="nav"><div class="wrap nav-inner"><a class="brand" href="../index.html"><span class="brand-mark">✳</span>ABIOLA MURSHID<span style="color:var(--lime)">.</span></a><div class="nav-links"><a href="../index.html">HOME</a><a href="../projects.html">PROJECTS</a><a href="../certificates.html">CERTIFICATES</a><a class="nav-cta" href="../contact.html">CONTACT ↗</a></div></div></nav>
+    <main>
+      <header class="page-hero"><div class="wrap quiz-page"><div class="kicker">HTML · CLASS PRACTICE</div><h1>Quick HTML quiz<span style="color:var(--lime)">.</span></h1><p class="quiz-intro">Try three short questions about HTML. Choose an answer to get feedback, then see your score at the end.</p></div></header>
+      <section class="section"><div class="wrap quiz-page"><article class="html-sample quiz-card"><div class="kicker">THREE QUESTIONS</div><div class="sample-frame quiz-frame"><p id="quiz-question">What does HTML help describe?</p><div id="quiz-answers" class="quiz-answers"><button type="button">The visual style</button><button type="button">The page structure</button><button type="button">Database tables</button></div><p id="quiz-feedback" class="demo-result" aria-live="polite">Choose an answer to see feedback.</p><button id="quiz-next" class="html-button" type="button">NEXT QUESTION →</button><p id="quiz-score" class="quiz-score">Question 1 of 3</p></div></article><p style="margin-top:20px"><a class="back-link" href="../projects.html">← Back to projects</a></p></div></section>
+    </main>
+    <footer class="footer"><div class="wrap footer-inner"><span>HTML class practice by Abiola Murshid</span><a href="../projects.html">BACK TO PROJECTS</a></div></footer>
+    <script src="quiz.js"></script>
+  </body>
+</html>

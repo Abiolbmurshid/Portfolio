@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101210" />
+    <meta name="description" content="A student directory demo with searchable sample profiles and reusable card components." />
+    <title>Student List Components · Abiola Murshid</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Student list home"><span class="brand-mark">SL</span><span>STUDENT LIST <small>COMPONENTS</small></span></a>
+        <nav aria-label="Main navigation"><a href="#learners">Learners</a><a href="#about">About this project</a><a class="top-link" href="../index.html">My portfolio ↗</a></nav>
+      </header>
+      <main id="home">
+        <section class="hero">
+          <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> REACT · CLASS PRACTICE</div><h1>Every learner,<br /><span>one component.</span></h1><p>A simple student directory. Search the sample list and see how reusable cards can be rendered from data.</p><a class="button" href="#learners">Explore the list <span>↓</span></a></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card art-back"><i>↗</i><span>REUSABLE</span></div><div class="art-card art-front"><span class="art-avatar">SL</span><strong>StudentCard</strong><small>one component · many learners</small><div class="art-bars"><i></i><i></i><i></i></div></div><span class="spark spark-one">✳</span><span class="spark spark-two">✦</span></div>
+        </section>
+        <section class="directory" id="learners">
+          <div class="section-heading"><div><div class="eyebrow muted">THE DIRECTORY</div><h2>Meet the learners<span>.</span></h2><p>Sample profiles, rendered from a list.</p></div><div class="total"><strong id="profile-count">06</strong><span>SAMPLE<br />PROFILES</span></div></div>
+          <div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search name, course or ID" aria-label="Search learners" /></label><div class="filters" id="filters" role="group" aria-label="Filter by course"></div></div>
+          <div class="cards" id="cards" aria-live="polite"></div>
+          <div class="empty" id="empty" hidden><span>⌕</span><strong>No learners found</strong><p>Try another name or choose a different course filter.</p><button class="reset" id="reset">Clear filters</button></div>
+        </section>
+        <section class="about" id="about"><div class="about-number">01</div><div><div class="eyebrow muted">WHAT I’M PRACTISING</div><h2>Small components.<br />Useful building blocks.</h2></div><p>This class project practises turning one student card into a reusable component, then rendering it for each item in a list. The names and records shown here are fictional examples.</p></section>
+      </main>
+      <footer><a class="brand" href="#home"><span class="brand-mark">SL</span><span>STUDENT LIST <small>COMPONENTS</small></span></a><span>Made for class practice · Fictional sample data</span><a class="back-top" href="#home">BACK TO TOP ↑</a></footer>
+    </div>
+  </body>
+</html>
