@@ -42,17 +42,23 @@ let photoUrl = '';
 photoInput.addEventListener('change', () => {
   const file = photoInput.files?.[0];
   if (!file) return;
-  if (!file.type.startsWith('image/')) {
+  const nextUrl = URL.createObjectURL(file);
+  const test = new Image();
+  test.onload = () => {
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl = nextUrl;
+    photoPreview.src = photoUrl;
+    photoPreview.hidden = false;
+    photoFallback.hidden = true;
+    uploadName.textContent = file.name;
+  };
+  test.onerror = () => {
+    URL.revokeObjectURL(nextUrl);
     photoInput.value = '';
     uploadName.textContent = 'Choose a photo';
-    return;
-  }
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = URL.createObjectURL(file);
-  photoPreview.src = photoUrl;
-  photoPreview.hidden = false;
-  photoFallback.hidden = true;
-  uploadName.textContent = file.name;
+    alert('This image format can not be shown by your browser (iPhone HEIC photos are a common cause). Please use a JPG, PNG or WEBP photo.');
+  };
+  test.src = nextUrl;
 });
 
 document.querySelector('#print-card').addEventListener('click', () => {
