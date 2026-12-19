@@ -47,32 +47,41 @@ photoPreview.addEventListener('error', () => {
 photoInput.addEventListener('change', () => {
   const file = photoInput.files?.[0];
   if (!file) return;
-  const nextUrl = URL.createObjectURL(file);
-  const test = new Image();
-  test.onload = () => {
+  const max = 700;
+  const fail = () => {
+    photoInput.value = '';
+    uploadName.textContent = 'Choose a photo';
+    alert('This image could not be read by your browser (iPhone HEIC photos are a common cause). Please use a JPG, PNG or WEBP photo.');
+  };
+  const show = (source, width, height) => {
     // Redraw onto a canvas: shrinks big phone photos and gives a plain data URL that also prints reliably.
-    const max = 700;
-    const scale = Math.min(1, max / Math.max(test.naturalWidth, test.naturalHeight));
+    const scale = Math.min(1, max / Math.max(width, height));
     const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(test.naturalWidth * scale));
-    canvas.height = Math.max(1, Math.round(test.naturalHeight * scale));
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(test, 0, 0, canvas.width, canvas.height);
-    URL.revokeObjectURL(nextUrl);
+    ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
     photoPreview.src = canvas.toDataURL('image/jpeg', 0.9);
     photoPreview.hidden = false;
     photoFallback.hidden = true;
     uploadName.textContent = file.name;
   };
-  test.onerror = () => {
-    URL.revokeObjectURL(nextUrl);
-    photoInput.value = '';
-    uploadName.textContent = 'Choose a photo';
-    alert('This image format can not be shown by your browser (iPhone HEIC photos are a common cause). Please use a JPG, PNG or WEBP photo.');
+  const viaImageElement = () => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { show(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); };
+    img.onerror = () => { URL.revokeObjectURL(url); fail(); };
+    img.src = url;
   };
-  test.src = nextUrl;
+  if (window.createImageBitmap) {
+    createImageBitmap(file, { imageOrientation: 'from-image' })
+      .then((bmp) => { show(bmp, bmp.width, bmp.height); bmp.close?.(); })
+      .catch(viaImageElement);
+  } else {
+    viaImageElement();
+  }
 });
 
 document.querySelector('#print-card').addEventListener('click', () => {
