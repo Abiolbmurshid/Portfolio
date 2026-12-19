@@ -38,6 +38,12 @@ const photoPreview = document.querySelector('#card-photo');
 const photoFallback = document.querySelector('#photo-fallback');
 const uploadName = document.querySelector('.upload strong');
 
+photoPreview.addEventListener('error', () => {
+  photoPreview.removeAttribute('src');
+  photoPreview.hidden = true;
+  photoFallback.hidden = false;
+});
+
 photoInput.addEventListener('change', () => {
   const file = photoInput.files?.[0];
   if (!file) return;
