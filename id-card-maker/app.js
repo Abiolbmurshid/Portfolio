@@ -37,7 +37,6 @@ const photoInput = document.querySelector('#photo');
 const photoPreview = document.querySelector('#card-photo');
 const photoFallback = document.querySelector('#photo-fallback');
 const uploadName = document.querySelector('.upload strong');
-let photoUrl = '';
 
 photoInput.addEventListener('change', () => {
   const file = photoInput.files?.[0];
@@ -45,9 +44,18 @@ photoInput.addEventListener('change', () => {
   const nextUrl = URL.createObjectURL(file);
   const test = new Image();
   test.onload = () => {
-    if (photoUrl) URL.revokeObjectURL(photoUrl);
-    photoUrl = nextUrl;
-    photoPreview.src = photoUrl;
+    // Redraw onto a canvas: shrinks big phone photos and gives a plain data URL that also prints reliably.
+    const max = 700;
+    const scale = Math.min(1, max / Math.max(test.naturalWidth, test.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(test.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(test.naturalHeight * scale));
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(test, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(nextUrl);
+    photoPreview.src = canvas.toDataURL('image/jpeg', 0.9);
     photoPreview.hidden = false;
     photoFallback.hidden = true;
     uploadName.textContent = file.name;
