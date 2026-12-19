@@ -10,3 +10,5 @@
   .card-stage{display:block!important;width:85.6mm!important;height:54mm!important;margin:0!important;padding:0!important}
   .id-card{position:relative!important;inset:auto!important;display:flex!important;width:85.6mm!important;height:54mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;border-radius:2mm!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+.photo-frame img[hidden]{display:none!important}
